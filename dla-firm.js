@@ -20,22 +20,24 @@
     const t = $('#tabn'); t.hidden = !n; t.textContent = n;
     let c;
     if (S.wait) c = 'Zamówienie leci do kuchni.';
-    else if (S.screen === 'status' && last) c = { nowe: 'Zamówienie jest w kuchni. Kliknij Przyjmij na tablecie.', przyjete: 'Spójrz na telefon: gość widzi, że kuchnia gotuje. Teraz kliknij Gotowe.', gotowe: 'Gość dostał znak, że danie jest gotowe. Kliknij Wydane.', wydane: 'Wydane. Spróbuj jeszcze raz z innym rodzajem lokalu.', odrzucone: 'Gość od razu dostał informację. Zamów coś jeszcze raz.' }[last.s];
-    else if (S.screen === 'cart') c = 'Wybierz miejsce i kliknij Zamawiam.';
-    else if (S.item) c = 'Wybierz dodatek i kliknij Dodaj do koszyka.';
+    else if (S.screen === 'status' && last) c = last.s === 'przyjete' ? (S.msg ? 'Wiadomość jest gotowa. Wyślij ją na WhatsApp.' : !last.eta ? 'Klient widzi, że kuchnia gotuje. Wybierz, za ile będzie.' : last.sent ? `Klient ma wiadomość na telefonie. Teraz kliknij ${last.pick ? 'Gotowe do odbioru' : 'W drodze'}.` : 'Godzina ustalona. Prowadź zamówienie dalej.')
+      : { nowe: 'Zamówienie jest w kuchni. Kliknij Przyjmij na tablecie.', gotowe: last.pick ? 'Klient wie, że może odebrać. Kliknij Odebrane.' : 'Klient widzi, że jedziesz. Kliknij Dostarczone.', wydane: 'Zrealizowane. Spróbuj z innym rodzajem lokalu.', odrzucone: 'Klient od razu dostał informację. Zamów coś jeszcze raz.' }[last.s];
+    else if (S.screen === 'cart') c = 'Klient może dopisać uwagi. Przejdź do dostawy i płatności.';
+    else if (S.screen === 'checkout') c = S.pay === null ? 'Miejsce, godzina i telefon już są. Wybierz płatność.' : S.pay === 3 && S.cash === null ? 'Klient mówi, z jakiej kwoty wydać resztę.' : 'Wszystko wybrane. Kliknij Zamawiam.';
+    else if (S.item) c = 'Wybierz dodatek i ilość, potem Do koszyka.';
     else if (S.cart.length) c = 'Danie jest w koszyku. Otwórz koszyk na dole telefonu.';
     else c = 'Wybierz danie na telefonie.';
-    /* krok 1-4: wybierz, zamów, przyjmij, gotowe */
-    const st = S.wait ? 2 : S.screen === 'status' && last ? { nowe: 2, przyjete: 3 }[last.s] ?? 4 : S.cart.length || S.screen === 'cart' ? 1 : 0;
+    /* krok 1-5: wybierz, dostawa i płatność, przyjmij, wiadomość, dostawa */
+    const st = S.wait ? 2 : S.screen === 'status' && last ? { nowe: 2, przyjete: last.sent ? 4 : 3, gotowe: 4 }[last.s] ?? 5 : S.cart.length || S.screen !== 'menu' ? 1 : 0;
     $$('.f-step').forEach(b => [...b.children].forEach((e, i) => { e.className = i < st ? 'done' : i === st ? 'on' : ''; }));
     $('#logo').textContent = Demo.initials();
     stage.dataset.turn = S.wait || (S.screen === 'status' && last && ['nowe', 'przyjete', 'gotowe'].includes(last.s)) ? 'kitchen' : 'phone';
     /* strzałki między ekranami: zamówienie do kuchni, status z powrotem do klienta */
     const f = S.screen === 'status' && last ? (S.wait || last.s === 'nowe' ? 'send' : 'back') : 'idle';
     stage.dataset.flow = f;
-    const ft = { idle: 'Oba ekrany działają. Klikaj śmiało.', send: 'Tablet miga, dopóki nie przyjmiesz zamówienia.', back: 'Status na telefonie klienta zmienia się sam.' }[f];
+    const ft = { idle: 'Oba ekrany działają. Klikaj śmiało.', send: 'Tablet miga, dopóki nie przyjmiesz zamówienia.', back: S.msg ? 'Tekst z daniami, ceną i godziną układa się sam.' : 'Status na telefonie klienta zmienia się sam.' }[f];
     $('#flow-b').textContent = c; $('#flow-s').textContent = ft;
-    $('#ip').dataset.theme = S.profile; $('#ip-t').textContent = new Date().toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' });
+    $('#ip').dataset.theme = S.profile; $('#ip').dataset.app = S.screen === 'status' && S.chat ? 'wa' : ''; $('#ip-t').textContent = new Date().toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' });
     const el = $('#coach'); if (el.textContent !== c) el.textContent = c;
   });
 
@@ -90,18 +92,31 @@
     });
   })();
 
-  /* ── przykładowe strony ── */
-  const www = $$('#www button'), v = $('#www-v'), img = $('#www-i'), go = $('#www-go');
-  const drop = () => { const f = v.querySelector('iframe'); if (f) f.remove(); go.hidden = false; };
-  www.forEach(b => b.addEventListener('click', () => {
-    press(www, b); drop(); img.src = 'images/dla-firm/www-' + b.dataset.i + '.webp'; $('#www-s').srcset = 'images/dla-firm/www-' + b.dataset.i + '-m.webp'; img.alt = b.textContent + ': podgląd'; $('#www-a').href = b.dataset.u;
-  }));
-  const fit = () => { const f = v.querySelector('iframe'); if (!f) return; const w = v.clientWidth, base = w < 640 ? w : 1280, z = w / base; f.style.width = base + 'px'; f.style.height = v.clientHeight / z + 'px'; f.style.transform = 'scale(' + z + ')'; };
-  go.addEventListener('click', () => {
-    const f = document.createElement('iframe'), b = www.find(x => x.getAttribute('aria-pressed') === 'true');
-    f.title = b.textContent; f.src = b.dataset.u; v.appendChild(f); go.hidden = true; fit();
-  });
-  addEventListener('resize', fit);
+  /* ── przykładowe strony: cała strona przewija się powoli w ramce laptopa i telefonu ── */
+  (function () {
+    const www = $$('#www button'), box = $('#www-v'), big = $('#www-i'), mob = $('#www-m'), run = new Map();
+    let seen = false, hold = false;
+    const play = () => run.forEach(a => seen && !hold ? a.play() : a.pause());
+    function roll(im) {
+      const old = run.get(im); if (old) old.cancel(); run.delete(im);
+      const d = im.offsetHeight - im.parentElement.clientHeight; if (reduced || !im.naturalWidth || d < 10) return;
+      const y = 'translateY(-' + d + 'px)', ms = 3000 + d * 14, e = 'cubic-bezier(.35,0,.65,1)';
+      const a = im.animate([{ transform: 'none', offset: 0 }, { transform: 'none', offset: .08, easing: e }, { transform: y, offset: .94 }, { transform: y, offset: 1 }], { duration: ms, iterations: Infinity, direction: 'alternate' });
+      a.pause(); run.set(im, a); play();
+    }
+    const all = () => [big, mob].forEach(roll);
+    [big, mob].forEach(im => { im.addEventListener('load', () => roll(im)); if (im.complete) roll(im); });
+    www.forEach(b => b.addEventListener('click', () => {
+      const n = b.querySelector('b').textContent; press(www, b);
+      big.src = 'images/dla-firm/www-' + b.dataset.i + '.webp'; mob.src = 'images/dla-firm/www-' + b.dataset.i + '-m.webp';
+      big.alt = 'Strona ' + n + ' na komputerze'; mob.alt = 'Strona ' + n + ' na telefonie';
+      $('#www-a').href = b.dataset.u; $('#www-l').textContent = 'talerzyki-sloiki.pl' + (b.dataset.i === 'strona' ? '' : '/' + b.dataset.i);
+      if (!reduced) box.querySelectorAll('.f-roll').forEach(e => e.animate([{ opacity: .2 }, { opacity: 1 }], 450));
+    }));
+    if (matchMedia('(hover:hover)').matches) { box.addEventListener('pointerenter', () => { hold = true; play(); }); box.addEventListener('pointerleave', () => { hold = false; play(); }); }
+    new IntersectionObserver(e => { seen = e[0].isIntersecting; play(); }, { threshold: .15 }).observe(box);
+    let w = innerWidth; addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; all(); } });
+  })();
 
   /* ── cennik ── */
   const PR = { qr: ['Zamówienia QR', 1900, 149], www: ['Strona internetowa', 2400, 79], tv: ['Menu na TV', 690, 49] };

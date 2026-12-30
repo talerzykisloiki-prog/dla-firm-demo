@@ -23,8 +23,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=DM+Sans:opsz,wght@9..40,400..500&display=swap" rel="stylesheet" />
   <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="sklep.css" />
-  <link rel="stylesheet" href="demo-app.css?v=14" />
-  <link rel="stylesheet" href="dla-firm.css?v=14" />
+  <link rel="stylesheet" href="demo-app.css?v=16" />
+  <link rel="stylesheet" href="dla-firm.css?v=16" />
   <script>/* gdy skrypt się nie wczyta, po 3 s i tak pokazujemy całą treść */
     document.documentElement.classList.add('js'); setTimeout(function () { if (!window.dlaFirmOk) document.documentElement.classList.remove('js'); }, 3000);</script>
 </head>
@@ -51,7 +51,7 @@
   <div class="wrap">
     <div class="f-hero-t">
       <h1 class="rv">Zamówienia z kodu QR <span>dla Twojego lokalu</span></h1>
-      <p class="lead rv">Gość skanuje kod i zamawia ze swojego telefonu. Kuchnia od razu widzi, co gotować. Zbudowaliśmy to dla własnego bistro w Gorzowie, zrobimy też dla Ciebie.</p>
+      <p class="lead rv">Gość skanuje kod i zamawia ze swojego telefonu. Kuchnia od razu widzi, co gotować, a klient dostaje potwierdzenie na WhatsApp. Zbudowaliśmy to dla własnego bistro w Gorzowie, zrobimy też dla Ciebie.</p>
       <div class="f-btns rv">
         <a href="#demo" class="btn btn-brass">Wypróbuj demo</a>
         <a href="#cennik" class="btn btn-line">Zobacz ceny</a>
@@ -79,13 +79,13 @@
       <img src="images/dla-firm/sala.webp" alt="" loading="lazy" />
       <label class="f-name"><i class="f-logo" id="logo" aria-hidden="true">TB</i><span class="f-name-t"><span>Jak nazywa się Twój lokal?</span><input id="firma" type="text" maxlength="26" placeholder="Twoje Bistro" autocomplete="off" /><small>Wpisz nazwę, a pojawi się na telefonie i na TV</small></span></label>
       <div class="f-seg" role="group" aria-label="Rodzaj lokalu" id="profil">
-        <button type="button" data-p="bistro" aria-pressed="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v7a2.500 2.500 0 0 0 5 0V3M9.500 3v18M17 21v-7h-2.500V7c0-2.500 1-4 2.500-4z"/></svg>Restauracja</button>
+        <button type="button" data-p="bistro" aria-pressed="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v7a2.500 2.500 0 0 0 5 0V3M9.500 3v18M17 21v-7h-2.500V7c0-2.500 1-4 2.500-4z"/></svg>Bistro</button>
         <button type="button" data-p="biuro" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4.500A1.500 1.500 0 0 1 6.500 3h7A1.500 1.500 0 0 1 15 4.500V21M15 10h3a1.500 1.500 0 0 1 1.500 1.500V21M3 21h18M8.500 7.500h3M8.500 11.500h3M8.500 15.500h3"/></svg>Dostawa do biur</button>
         <button type="button" data-p="silownia" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 6v12M17 6v12M4 9v6M20 9v6M7 12h10"/></svg>Siłownia</button>
       </div>
     </div>
 
-    <div class="f-coach"><span class="f-step" aria-hidden="true"><i></i><i></i><i></i><i></i></span><p id="coach" aria-live="polite">Wybierz danie na telefonie.</p></div>
+    <div class="f-coach"><span class="f-step" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><p id="coach" aria-live="polite">Wybierz danie na telefonie.</p></div>
 
     <div class="f-tabs" role="group" aria-label="Widok demo">
       <button type="button" data-v="phone" data-phone-tab aria-pressed="true">Klient zamawia</button>
@@ -94,7 +94,7 @@
 
     <div class="f-stage" id="stage" data-view="phone">
       <div class="f-dev f-dev-p">
-        <p class="f-cap"><i>1</i><span><b>Tu klient zamawia</b>Telefon gościa. Spróbuj sam</span></p>
+        <p class="f-cap"><i>1</i><span><b>Tu klient zamawia</b>Telefon klienta. Spróbuj sam</span></p>
         <div class="f-phone"><div class="ip" id="ip" data-theme="bistro">
           <div class="ip-top" aria-hidden="true"><time id="ip-t">12:00</time><i></i><svg viewBox="0 0 66 14" width="66" height="14" fill="currentColor"><rect x="0" y="8.500" width="3" height="4.500" rx="1"/><rect x="4.700" y="6" width="3" height="7" rx="1"/><rect x="9.400" y="3.500" width="3" height="9.500" rx="1"/><rect x="14.100" y="1" width="3" height="12" rx="1"/><path d="M30 12.800l2.300-2.800a3.600 3.600 0 0 0-4.600 0zM25.800 7.700l1.300 1.600a4.700 4.700 0 0 1 5.800 0l1.300-1.600a6.800 6.800 0 0 0-8.400 0zM23 4.300l1.300 1.600a9.200 9.200 0 0 1 11.400 0L37 4.300a11.300 11.300 0 0 0-14 0z"/><rect x="42.500" y="1.500" width="20" height="11" rx="3.500" fill="none" stroke="currentColor" opacity=".5"/><rect x="44.200" y="3.200" width="14" height="7.600" rx="2"/><rect x="63.700" y="5" width="1.600" height="4" rx=".8" opacity=".5"/></svg></div>
           <div class="ip-app"><div id="d-phone"></div></div>
@@ -103,7 +103,7 @@
       </div>
       <div class="f-flow" aria-hidden="true">
         <svg class="send" viewBox="0 0 200 56"><path class="l" d="M6 50Q100 -6 190 44"/><path class="r" pathLength="100" d="M6 50Q100 -6 190 44"/><path class="a" d="M178 44.600L190 44L184.200 33.500"/></svg>
-        <p><span class="f-step"><i></i><i></i><i></i><i></i></span><b id="flow-b"></b><span id="flow-s"></span></p>
+        <p><span class="f-step"><i></i><i></i><i></i><i></i><i></i></span><b id="flow-b"></b><span id="flow-s"></span></p>
         <svg class="back" viewBox="0 0 200 56"><path class="l" d="M194 6Q100 62 10 12"/><path class="r" pathLength="100" d="M194 6Q100 62 10 12"/><path class="a" d="M22 11.400L10 12L15.800 22.500"/></svg>
       </div>
       <div class="f-dev f-dev-k">
@@ -115,7 +115,10 @@
 
     <ul class="f-facts rv">
       <li><b>Bez instalowania</b>Menu otwiera się w przeglądarce telefonu.</li>
-      <li><b>Osobne menu dla miejsc</b>Inny kod dla stolika, biura czy siłowni. Każdy z własnymi cenami.</li>
+      <li><b>Wiadomość na WhatsApp</b>Dania, cena i godzina wpisują się same. Klikasz i wysyłasz do klienta.</li>
+      <li><b>Płatność do wyboru</b>Karta, BLIK, telefon albo gotówka. Wiesz wcześniej, ile przygotować reszty.</li>
+      <li><b>Godzina i miejsce</b>Klient wybiera piętro, pokój i porę. Ty jednym kliknięciem podajesz, za ile będziesz.</li>
+      <li><b>Osobne menu dla miejsc</b>Inny kod dla biura, salonu czy siłowni. Każdy z własnymi cenami.</li>
       <li><b>Głośny alarm</b>Nowe zamówienie dzwoni i miga, dopóki ktoś go nie przyjmie.</li>
     </ul>
   </div>
@@ -136,23 +139,23 @@
 <!-- ═══ STRONY ═══ -->
 <section class="f-www" id="strony">
   <div class="wrap">
-    <div class="f-head">
-      <h2 class="h2 rv">Strony internetowe, <em>które przyjmują zamówienia</em></h2>
-      <p class="rv">Trzy nasze własne, działające strony. Przewiń je tutaj albo otwórz w nowej karcie.</p>
+    <div class="f-www-t">
+      <h2 class="h2 rv">Strona internetowa, <em>która przyjmuje zamówienia</em></h2>
+      <p class="lead rv">Działa tak samo dobrze na komputerze i na telefonie. To trzy nasze własne strony, wybierz i zobacz.</p>
+      <div class="f-pick rv" role="group" aria-label="Przykładowe strony" id="www">
+        <button type="button" data-u="https://talerzyki-sloiki.pl/" data-i="strona" aria-pressed="true"><b>Bistro</b><small>Menu, zdjęcia dań i szybki kontakt</small></button>
+        <button type="button" data-u="https://talerzyki-sloiki.pl/catering" data-i="catering" aria-pressed="false"><b>Catering</b><small>Formularz wyceny w trzech krokach</small></button>
+        <button type="button" data-u="https://talerzyki-sloiki.pl/prezent" data-i="prezent" aria-pressed="false"><b>Prezenty</b><small>Koszyk i zamówienie przez WhatsApp</small></button>
+      </div>
     </div>
-    <div class="f-br rv">
-      <div class="f-br-top">
-        <div class="f-seg" role="group" aria-label="Przykładowe strony" id="www">
-          <button type="button" data-u="https://talerzyki-sloiki.pl/" data-i="strona" aria-pressed="true">Bistro</button>
-          <button type="button" data-u="https://talerzyki-sloiki.pl/catering" data-i="catering" aria-pressed="false">Catering</button>
-          <button type="button" data-u="https://talerzyki-sloiki.pl/prezent" data-i="prezent" aria-pressed="false">Prezenty</button>
-        </div>
-        <a id="www-a" href="https://talerzyki-sloiki.pl/" target="_blank" rel="noopener">Otwórz stronę</a>
-      </div>
-      <div class="f-br-v" id="www-v">
-        <picture><source id="www-s" media="(max-width: 640px)" srcset="images/dla-firm/www-strona-m.webp" /><img id="www-i" src="images/dla-firm/www-strona.webp" alt="Strona internetowa bistro Talerzyki i Słoiki" loading="lazy" width="1280" height="800" /></picture>
-        <button type="button" id="www-go">Przewiń tę stronę tutaj</button>
-      </div>
+    <div class="f-show rv" id="www-v">
+      <div class="f-lap"><div class="f-lap-s"><div class="f-url"><i aria-hidden="true"></i><span id="www-l">talerzyki-sloiki.pl</span></div><div class="f-roll"><img id="www-i" src="images/dla-firm/www-strona.webp" alt="Strona Bistro na komputerze" loading="lazy" /></div></div><div class="f-lap-b" aria-hidden="true"></div></div>
+      <div class="f-mob"><div class="f-roll"><img id="www-m" src="images/dla-firm/www-strona-m.webp" alt="Strona Bistro na telefonie" loading="lazy" /></div></div>
+      <a id="www-a" class="btn btn-line" href="https://talerzyki-sloiki.pl/" target="_blank" rel="noopener">Otwórz tę stronę</a>
+    </div>
+    <div class="f-two rv">
+      <div><h3>Masz już stronę?</h3><p>Zostaje taka, jaka jest. Dodamy do niej przycisk „Zamów online”, który otwiera Twoje menu.</p></div>
+      <div><h3>Nie masz strony?</h3><p>Zrobimy ją od zera w Twoich kolorach, od razu z menu i zamówieniami.</p></div>
     </div>
   </div>
 </section>
@@ -164,7 +167,7 @@
       <h2 class="h2 rv">Wybierz, <em>czego potrzebujesz</em></h2>
       <p class="f-sub rv">Bez prowizji od zamówień. Wdrożenie płacisz raz, opiekę co miesiąc.</p>
       <div class="f-mods" id="mods">
-        <label class="f-mod rv"><input type="checkbox" value="qr" checked /><i aria-hidden="true"></i><span><b>Zamówienia QR</b><small>Menu w telefonie, panel kuchni z alarmem i gotowe naklejki z kodem.</small></span><em>1 900 zł<small>+ 149 zł / mies.</small></em></label>
+        <label class="f-mod rv"><input type="checkbox" value="qr" checked /><i aria-hidden="true"></i><span><b>Zamówienia QR</b><small>Menu w telefonie, panel kuchni z alarmem, wiadomości na WhatsApp i naklejki z kodem.</small></span><em>1 900 zł<small>+ 149 zł / mies.</small></em></label>
         <label class="f-mod rv"><input type="checkbox" value="www" /><i aria-hidden="true"></i><span><b>Strona internetowa</b><small>Projekt w Twoim stylu, formularz zapytań, podstawy widoczności w Google.</small></span><em>2 400 zł<small>+ 79 zł / mies.</small></em></label>
         <label class="f-mod rv"><input type="checkbox" value="tv" /><i aria-hidden="true"></i><span><b>Menu na TV</b><small>Menu dnia na Twoim telewizorze, zmieniane z jednego miejsca.</small></span><em>690 zł<small>+ 49 zł / mies.</small></em></label>
       </div>
@@ -180,19 +183,38 @@
   </div>
 </section>
 
-<!-- ═══ O NAS + PRZEBIEG ═══ -->
-<section class="f-us">
+<!-- ═══ O NAS ═══ -->
+<section class="f-us" id="u-nas">
   <div class="wrap">
-    <figure class="rv"><img src="images/dla-firm/sala.webp" alt="Wnętrze bistro Talerzyki i Słoiki w Gorzowie Wielkopolskim" loading="lazy" /></figure>
-    <div>
-      <h2 class="h2 rv">Najpierw zrobiliśmy to <em>dla siebie</em></h2>
-      <p class="lead rv">Prowadzimy bistro w Gorzowie. Wiemy, jak wygląda kuchnia w porze obiadu, więc panel ma duże przyciski, a danie wyłącza się jednym ruchem.</p>
-      <ol class="steps rv">
-        <li><div><h3>Rozmowa</h3><p>Pokazujemy demo i pytamy, jak dziś przyjmujesz zamówienia.</p></div></li>
-        <li><div><h3>Twoje menu i kolory</h3><p>Dostajesz działającą wersję do sprawdzenia, zanim zobaczą ją goście.</p></div></li>
-        <li><div><h3>Start w lokalu</h3><p>Przywozimy naklejki, ustawiamy panel i robimy z Tobą pierwsze zamówienie.</p></div></li>
-      </ol>
+    <div class="f-us-h">
+      <figure class="rv"><img src="images/dla-firm/sala.webp" alt="Wnętrze bistro Talerzyki i Słoiki w Gorzowie Wielkopolskim" loading="lazy" /></figure>
+      <div>
+        <h2 class="h2 rv">Najpierw zrobiliśmy to <em>dla siebie</em></h2>
+        <p class="lead rv">Prowadzimy bistro w Gorzowie i sami pracujemy na tym systemie. Powstał w prawdziwej kuchni, przy prawdziwych zamówieniach. To, co ułatwia pracę nam, ułatwi ją też Tobie.</p>
+        <p class="lead rv">Dzięki osobnym kodom wychodzimy z jedzeniem poza lokal. Siłownia w Gorzowie ma u nas własne menu z kaloriami i białkiem, a biurowiec zamawia obiady prosto na piętro.</p>
+        <ul class="f-where rv" aria-label="Miejsca, dla których przygotowaliśmy osobne menu"><li>Biurowiec</li><li>Siłownia</li><li>Studio jogi</li><li>Galeria handlowa</li><li>Taksówkarze</li></ul>
+      </div>
     </div>
+    <ul class="f-facts f-auto rv">
+<li><b>Kuchnia słyszy każde zamówienie</b>Alarm dzwoni i miga, aż ktoś kliknie Przyjmij. Nic nie ginie w porze obiadu.</li>
+<li><b>Klient wie, kiedy będzie jedzenie</b>Wiadomość na WhatsApp z daniami, ceną i godziną układa się sama. My tylko klikamy.</li>
+<li><b>Menu zmieniamy w jednym miejscu</b>Ta sama lista trafia na telewizor, na stronę i do zamówień.</li>
+<li><b>Zabrakło dania? Jeden ruch</b>Znika wszędzie naraz, więc nikt nie zamówi czegoś, czego już nie ma.</li>
+<li><b>Reszta przygotowana wcześniej</b>Przy gotówce widzimy, z jakiej kwoty wydać. Kierowca nie szuka drobnych.</li>
+<li><b>Zamówienia zapisują się same</b>Każde trafia do arkusza: kto, co, dokąd i za ile. Bez przepisywania z kartek.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══ PRZEBIEG ═══ -->
+<section class="f-how">
+  <div class="wrap">
+    <h2 class="h2 rv">Tak zrobimy to <em>u Ciebie</em></h2>
+    <ol class="rv">
+      <li><h3>Rozmowa</h3><p>Pokazujemy demo i pytamy, jak dziś przyjmujesz zamówienia.</p></li>
+      <li><h3>Twoje menu i kolory</h3><p>Dostajesz działającą wersję do sprawdzenia, zanim zobaczą ją klienci.</p></li>
+      <li><h3>Start w lokalu</h3><p>Przywozimy naklejki, ustawiamy panel i robimy z Tobą pierwsze zamówienie.</p></li>
+    </ol>
   </div>
 </section>
 
@@ -203,7 +225,8 @@
     <div class="rv">
       <details open><summary>Czy gość musi instalować aplikację?</summary><p>Nie. Skanuje kod aparatem w telefonie i menu otwiera się w przeglądarce.</p></details>
       <details><summary>Czy pobieracie prowizję od zamówień?</summary><p>Nie. Płacisz stałą kwotę miesięcznie, niezależnie od liczby zamówień.</p></details>
-      <details><summary>Jak goście płacą?</summary><p>Przy odbiorze: kartą, BLIKIEM lub gotówką. Płatności internetowe możemy dodać, wyceniamy je osobno.</p></details>
+      <details><summary>Jak goście płacą?</summary><p>Przy odbiorze: kartą, telefonem, BLIKIEM lub gotówką. Przy gotówce klient od razu zaznacza, z jakiej kwoty wydać resztę. Płatności internetowe możemy dodać, wyceniamy je osobno.</p></details>
+      <details><summary>Czy wiadomość na WhatsApp wysyła się sama?</summary><p>Tekst przygotowuje się sam, a Ty wysyłasz go jednym kliknięciem ze swojego numeru. Możesz go wcześniej poprawić albo wysłać jako SMS.</p></details>
       <details><summary>Do kogo należą zamówienia i dane gości?</summary><p>Do Ciebie. Zamówienia zapisują się w arkuszu na Twoim koncie Google i zostają u Ciebie także po zakończeniu współpracy.</p></details>
       <details><summary>Czy połączycie to z moją kasą?</summary><p>Sami pracujemy na kasie Dotykačka i znamy jej możliwości. Inne systemy sprawdzamy przed wyceną.</p></details>
       <details><summary>Robicie strony także dla innych branż?</summary><p>Tak. Strona z formularzem lub rezerwacją sprawdzi się też w salonie, studiu czy małym sklepie.</p></details>
@@ -251,7 +274,7 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="demo-app.js?v=14"></script>
-<script src="dla-firm.js?v=14"></script>
+<script src="demo-app.js?v=16"></script>
+<script src="dla-firm.js?v=16"></script>
 </body>
 </html>
