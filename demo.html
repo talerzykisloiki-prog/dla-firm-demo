@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Demo zamówień QR | Talerzyki i Słoiki</title>
+  <meta name="description" content="Działające demo zamówień z kodu QR: telefon gościa, panel kuchni i menu na TV." />
+  <meta name="robots" content="noindex, follow" />
+  <meta name="theme-color" content="#0C1712" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=DM+Sans:opsz,wght@9..40,400..500&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="demo-app.css?v=14" />
+  <style>
+    * { box-sizing:border-box; } html, body { margin:0; height:100%; background:#0C1712; color:#EDE8DD; font-family:'Switzer',system-ui,sans-serif; }
+    body { display:flex; flex-direction:column; height:100dvh; max-width:1100px; margin:0 auto; }
+    .top { display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:9px 14px; font-size:.84rem; } .top a { color:#DDBE86; font-weight:600; padding:.5rem 0; }
+    main { flex:1; min-height:0; position:relative; } main > div { position:absolute; inset:0; } main > [hidden] { display:none!important; }
+    @media (min-width:800px) { main > [data-v=phone] { width:430px; margin:0 auto; } }
+    #tv { display:grid; align-content:center; padding:12px; } .tv-box { width:100%; border-radius:20px; }
+    .bot { display:grid; grid-template-columns:1fr 1fr 1fr; padding:6px 8px calc(6px + env(safe-area-inset-bottom)); gap:4px; }
+    .bot button { min-height:50px; border:0; border-radius:15px; background:none; color:#A9B4AB; font:600 .92rem 'Switzer',system-ui,sans-serif; cursor:pointer; } .bot [aria-pressed=true] { background:#EDE8DD; color:#0C1712; } .bot i { font-style:normal; margin-left:.4rem; padding:.1rem .45rem; border-radius:99px; background:#C8402F; color:#fff; font-size:.76rem; } .bot i[hidden] { display:none; }
+    :focus-visible { outline:2px solid #C9A56B; outline-offset:2px; } h1 { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  </style>
+</head>
+<body>
+  <h1>Demo zamówień z kodu QR</h1>
+  <div class="top"><span>To demo, nic nie wysyłamy.</span><a href="./">Chcę takie u siebie</a></div>
+  <main><div data-v="phone"><div id="p" style="height:100%"></div></div><div data-v="kitchen" hidden><div id="k" style="height:100%"></div></div><div data-v="tv" id="tv" hidden><div class="tv-box"><div id="t"></div></div></div></main>
+  <nav class="bot" aria-label="Widok demo"><button type="button" data-v="phone" data-phone-tab aria-pressed="true">Gość</button><button type="button" data-v="kitchen" data-kitchen-tab aria-pressed="false">Kuchnia<i id="n" hidden></i></button><button type="button" data-v="tv" aria-pressed="false">Ekran TV</button></nav>
+  <script src="demo-app.js?v=14"></script>
+  <script>
+    /* /demo?n=Nazwa&p=biuro : gotowy pokaz z nazwą klienta */
+    const q = new URLSearchParams(location.search), $ = s => document.getElementById(s);
+    Demo.setProfile(q.get('p') || 'bistro'); if (q.get('n')) Demo.setName(q.get('n'));
+    Demo.phone($('p')); Demo.kitchen($('k')); Demo.tv($('t'));
+    Demo.onChange(S => { const c = S.orders.filter(o => o.s === 'nowe').length; $('n').hidden = !c; $('n').textContent = c; });
+    const bs = [...document.querySelectorAll('.bot button')], vs = [...document.querySelectorAll('main > div')];
+    bs.forEach(b => b.addEventListener('click', () => { bs.forEach(x => x.setAttribute('aria-pressed', x === b)); vs.forEach(v => { v.hidden = v.dataset.v !== b.dataset.v; }); Demo.refresh(); }));
+  </script>
+</body>
+</html>
