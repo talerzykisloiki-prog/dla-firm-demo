@@ -10,7 +10,7 @@
   <link rel="icon" type="image/png" href="favicon.png" />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=DM+Sans:opsz,wght@9..40,400..500&display=swap" rel="stylesheet" />
   <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="demo-app.css?v=16" />
+  <link rel="stylesheet" href="demo-app.css?v=17" />
   <style>
     * { box-sizing:border-box; } html, body { margin:0; height:100%; background:#0C1712; color:#EDE8DD; font-family:'Switzer',system-ui,sans-serif; }
     body { display:flex; flex-direction:column; height:100dvh; max-width:1100px; margin:0 auto; }
@@ -28,7 +28,7 @@
   <div class="top"><span>To demo, nic nie wysyłamy.</span><a href="./">Chcę takie u siebie</a></div>
   <main><div data-v="phone"><div id="p" style="height:100%"></div></div><div data-v="kitchen" hidden><div id="k" style="height:100%"></div></div><div data-v="tv" id="tv" hidden><div class="tv-box"><div id="t"></div></div></div></main>
   <nav class="bot" aria-label="Widok demo"><button type="button" data-v="phone" data-phone-tab aria-pressed="true">Klient</button><button type="button" data-v="kitchen" data-kitchen-tab aria-pressed="false">Kuchnia<i id="n" hidden></i></button><button type="button" data-v="tv" aria-pressed="false">Ekran TV</button></nav>
-  <script src="demo-app.js?v=16"></script>
+  <script src="demo-app.js?v=17"></script>
   <script>
     /* /demo?n=Nazwa&p=biuro : gotowy pokaz z nazwą klienta */
     const q = new URLSearchParams(location.search), $ = s => document.getElementById(s);

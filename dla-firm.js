@@ -108,7 +108,7 @@
     [big, mob].forEach(im => { im.addEventListener('load', () => roll(im)); if (im.complete) roll(im); });
     www.forEach(b => b.addEventListener('click', () => {
       const n = b.querySelector('b').textContent; press(www, b);
-      big.src = 'images/dla-firm/www-' + b.dataset.i + '.webp'; mob.src = 'images/dla-firm/www-' + b.dataset.i + '-m.webp';
+      big.src = 'images/dla-firm/www-' + b.dataset.i + '.webp?v=17'; mob.src = 'images/dla-firm/www-' + b.dataset.i + '-m.webp?v=17';
       big.alt = 'Strona ' + n + ' na komputerze'; mob.alt = 'Strona ' + n + ' na telefonie';
       $('#www-a').href = b.dataset.u; $('#www-l').textContent = 'talerzyki-sloiki.pl' + (b.dataset.i === 'strona' ? '' : '/' + b.dataset.i);
       if (!reduced) box.querySelectorAll('.f-roll').forEach(e => e.animate([{ opacity: .2 }, { opacity: 1 }], 450));
